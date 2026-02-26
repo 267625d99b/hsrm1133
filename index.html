@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي الأرقام الذكي - لعبة تدريب على كتابة الأرقام</title>
+    <meta name="description" content="لعبة تفاعلية لتدريب الأطفال على كتابة أرقام الكيبورد بسرعة ودقة. 4 أوضاع تدريب، نظام نقاط، ورسائل تحفيزية.">
+    <meta name="keywords" content="تدريب أرقام, لعبة أطفال, كتابة سريعة, تعليم, أرقام عربي">
+    <meta name="author" content="Jihad">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="تحدي الأرقام الذكي">
+    <meta property="og:description" content="لعبة تفاعلية لتدريب الأطفال على كتابة الأرقام بسرعة ودقة">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="تحدي الأرقام الذكي">
+    <meta property="twitter:description" content="لعبة تفاعلية لتدريب الأطفال على كتابة الأرقام بسرعة ودقة">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة الترحيب -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-content">
+            <div class="player-greeting">
+                <span class="greeting-icon">👋</span>
+                <h2 class="greeting-text">مرحباً <span class="player-name">جهاد</span>!</h2>
+            </div>
+            <h1 class="game-title">🎯 تحدي الأرقام الذكي</h1>
+            <p class="welcome-text">استعد لتحطيم الأرقام القياسية!</p>
+            
+            <div class="mode-selection">
+                <h2>اختر وضع اللعب:</h2>
+                <button class="mode-btn" data-mode="random">
+                    <span class="icon">🎲</span>
+                    <span class="mode-name">التدريب العشوائي</span>
+                    <span class="mode-desc">أرقام عشوائية للتدريب</span>
+                </button>
+                
+                <button class="mode-btn" data-mode="speed">
+                    <span class="icon">⚡</span>
+                    <span class="mode-name">وضع السرعة</span>
+                    <span class="mode-desc">30 ثانية - كم رقم تستطيع؟</span>
+                </button>
+                
+                <button class="mode-btn" data-mode="challenge">
+                    <span class="icon">🔥</span>
+                    <span class="mode-name">وضع التحدي</span>
+                    <span class="mode-desc">أرقام طويلة من 4-6 خانات</span>
+                </button>
+                
+                <button class="mode-btn" data-mode="level">
+                    <span class="icon">🎮</span>
+                    <span class="mode-name">وضع المستوى</span>
+                    <span class="mode-desc">صعوبة متزايدة تلقائياً</span>
+                </button>
+            </div>
+            
+            <div class="best-score">
+                <p>🏆 أفضل نتيجة: <span id="bestScoreDisplay">0</span> نقطة</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة اللعب -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <div class="stat-box">
+                <span class="stat-label">الوضع:</span>
+                <span id="currentMode" class="stat-value">-</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">المستوى:</span>
+                <span id="levelDisplay" class="stat-value">1</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">النقاط:</span>
+                <span id="scoreDisplay" class="stat-value">0</span>
+            </div>
+            <div class="stat-box timer-box">
+                <span class="stat-label">الوقت:</span>
+                <span id="timerDisplay" class="stat-value">--</span>
+            </div>
+        </div>
+
+        <div class="game-content">
+            <div id="motivationMessage" class="motivation-message">هيا يا جهاد! 💪</div>
+            <div id="numberDisplay" class="number-display">0</div>
+            <input type="text" id="numberInput" class="number-input" placeholder="اكتب الرقم هنا..." autocomplete="off">
+            
+            <div class="stats-row">
+                <div class="mini-stat correct">
+                    <span class="mini-label">✓ صحيح</span>
+                    <span id="correctCount" class="mini-value">0</span>
+                </div>
+                <div class="mini-stat wrong">
+                    <span class="mini-label">✗ خطأ</span>
+                    <span id="wrongCount" class="mini-value">0</span>
+                </div>
+                <div class="mini-stat speed">
+                    <span class="mini-label">⚡ السرعة</span>
+                    <span id="speedDisplay" class="mini-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <button id="exitBtn" class="exit-btn">الخروج</button>
+    </div>
+
+    <!-- شاشة النتائج -->
+    <div id="resultScreen" class="screen">
+        <div class="result-content">
+            <h1 class="result-title" id="resultTitle">🎉 انتهى التحدي!</h1>
+            <p class="result-subtitle" id="resultSubtitle">أحسنت يا جهاد!</p>
+            
+            <div id="newRecordBadge" class="new-record hidden">
+                <span class="record-icon">🏆</span>
+                <span class="record-text">رقم قياسي جديد!</span>
+            </div>
+            
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span class="result-label">النقاط النهائية</span>
+                    <span id="finalScore" class="result-value big">0</span>
+                </div>
+                
+                <div class="result-row">
+                    <div class="result-stat">
+                        <span class="result-label">✓ إجابات صحيحة</span>
+                        <span id="finalCorrect" class="result-value">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">✗ إجابات خاطئة</span>
+                        <span id="finalWrong" class="result-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="result-stat">
+                    <span class="result-label">⚡ السرعة (رقم/دقيقة)</span>
+                    <span id="finalSpeed" class="result-value">0</span>
+                </div>
+                
+                <div class="result-stat">
+                    <span class="result-label">📊 المستوى النهائي</span>
+                    <span id="finalLevel" class="result-value">1</span>
+                </div>
+                
+                <div class="rating">
+                    <span class="rating-label">التقييم:</span>
+                    <span id="ratingText" class="rating-value">-</span>
+                </div>
+            </div>
+            
+            <div class="result-actions">
+                <button id="retryBtn" class="action-btn primary">إعادة المحاولة</button>
+                <button id="homeBtn" class="action-btn secondary">العودة للقائمة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تأثيرات بصرية -->
+    <div id="feedbackOverlay" class="feedback-overlay"></div>
+    
+    <!-- جزيئات متحركة في الخلفية -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

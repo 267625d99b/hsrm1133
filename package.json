@@ -1,0 +1,21 @@
+{
+  "name": "number-challenge-game",
+  "version": "1.0.0",
+  "description": "تحدي الأرقام الذكي - لعبة تدريب على كتابة الأرقام",
+  "main": "index.html",
+  "scripts": {
+    "start": "start index.html",
+    "deploy:surge": "surge . --domain number-challenge-jihad.surge.sh",
+    "deploy:netlify": "netlify deploy --prod --dir ."
+  },
+  "keywords": [
+    "game",
+    "numbers",
+    "typing",
+    "kids",
+    "education",
+    "arabic"
+  ],
+  "author": "Jihad",
+  "license": "MIT"
+}
